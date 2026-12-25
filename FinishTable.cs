@@ -1,9 +1,19 @@
 static class FinishTable
 {
-    // Условие: README.md, пункт 2.
+    // На какой минуте освободилась каждая команда: ключ — номер команды,
+    // значение — минута, когда закончилась её последняя попытка.
+    // Попытки идут подряд с нулевой минуты, каждая занимает length минут.
     public static Dictionary<int, int> FinishTimes(List<int> attempts, int length)
     {
-        // TODO: напишите решение здесь
-        return new Dictionary<int, int>();
+        Dictionary<int, int> finish = new Dictionary<int, int>();
+        int time = 0;
+
+        foreach (int team in attempts)
+        {
+            time += length;
+            finish[team] = time;       // у повторной попытки значение перезапишется на более позднее
+        }
+
+        return finish;
     }
 }
